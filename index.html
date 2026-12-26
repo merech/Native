@@ -32,7 +32,7 @@ h2{margin:0 0 8px;font-size:19px;font-weight:400;letter-spacing:-.01em}
 .l{font-size:12px;color:var(--mut);margin:14px 0 5px;letter-spacing:.03em}
 .r3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .r3 .b{font-size:20px;line-height:1.05;text-align:center;border-radius:18px;font-weight:300}
-.fl{display:inline-block;line-height:.6;vertical-align:middle}
+.fl{display:inline-block;line-height:.6;vertical-align:middle}.fw{display:block;width:2.1em;flex:none}
 input[type=text],input[type=date],input[type=number],select,textarea{width:100%;box-sizing:border-box;padding:10px 14px;border:1px solid var(--sep);background:var(--in);min-height:44px;border-radius:16px;font-weight:300}
 .pills{display:flex;flex-wrap:wrap;gap:6px}.pills .b{min-height:36px;padding:6px 14px}
 .it{padding:11px 0;border-top:1px solid var(--sep);cursor:pointer;display:flex;justify-content:space-between;gap:8px}
@@ -76,7 +76,7 @@ const tIc=a=>a.map(t=>`<i class="ti i-${t}"></i>`).join("");
 const SPIMG=Object.fromEntries(SP.map(x=>[x.n,x.img]));
 const spTag=n=>SPIMG[n]?`<img class="spi s" src="${SPIMG[n]}" alt="">`:"";
 const FLOW={low:1,medium:2,high:3},SLOPE={flat:"→",mountainous:"↗",steep:"↑"};
-const flowI=n=>'<span class="fl">'+Array(n).fill("~").join("<br>")+'</span>';
+const flowI=n=>{const H=(19.2+22.3*(n-1)).toFixed(1);return`<svg class="fw" viewBox="0 0 100 ${H}" style="height:${(H*.021).toFixed(2)}em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round">${Array.from({length:n},(_,i)=>`<path transform="translate(0 ${(i*22.3).toFixed(1)})" d="M4 8C9 5.6 14 3.5 21 3.5C35.5 3.5 35.5 15.5 50 15.5C64.5 15.5 64.5 3.5 79 3.5C86 3.5 91 5.6 96 8"/>`).join("")}</g></svg>`};
 const fishI=n=>"●".repeat(n)+"○".repeat(3-n);
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());
 const today=()=>new Date().toISOString().slice(0,10);
